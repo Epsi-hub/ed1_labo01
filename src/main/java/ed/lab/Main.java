@@ -11,7 +11,7 @@ public class Main {
         }
 
         return array;
-    }; // Reemplácelo por una función lambda  (genera una excepción por un apuntador que apunta null porque aún no se ha implementado en generador
+    }; // Reemplácelo por una función lambda  (genera una excepción por un apuntador que apunta null porque aún no se ha implementado en generador)
 
     private static final ArrayGenerator<Integer> invertedArrayGenerator = length -> {
         Integer[] array = new Integer[length];
