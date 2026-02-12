@@ -3,68 +3,61 @@ package ed.lab;
 import java.util.Random;
 
 public class Main {
-    private static final ArrayGenerator<Integer> sortedArrayGenerator = length -> {
-        Integer[] array = new Integer[length];
-
+    private static final ArrayGenerator<String> sortedArrayGenerator = length -> {
+        String[] array = new String[length];
         for (int i = 0; i < length; i++) {
-            array[i] = i;
+            array[i] = String.format("%05d", i);
         }
-
         return array;
-    }; // Reemplácelo por una función lambda  (genera una excepción por un apuntador que apunta null porque aún no se ha implementado en generador)
+    };
 
-    private static final ArrayGenerator<Integer> invertedArrayGenerator = length -> {
-        Integer[] array = new Integer[length];
-
+    private static final ArrayGenerator<String> invertedArrayGenerator = length -> {
+        String[] array = new String[length];
         for (int i = 0; i < length; i++) {
-            array[i] = length-i;
+            array[i] = String.format("%05d", length - i);
         }
-
         return array;
-    }; // Reemplácelo por una función lambda
+    };
 
-    private static final ArrayGenerator<Integer> randomArrayGenerator = length -> {
+    private static final ArrayGenerator<String> randomArrayGenerator = length -> {
         Random random = new Random();
-        Integer[] array = new Integer[length];
-
-
-        for (int i = 0; i < length; i ++){
-            array[i] = random.nextInt(length);
+        String[] array = new String[length];
+        for (int i = 0; i < length; i++) {
+            array[i] = String.format("%05d", random.nextInt(length * 10));
         }
-
         return array;
-    }; // Reemplácelo por una función lambda
+    };
 
-    private static final QuickSort<Integer> highPivotQuickSort = SortingAlgorithms::highPivotQuickSort;
-    private static final QuickSort<Integer> lowPivotQuickSort = SortingAlgorithms::lowPivotQuickSort;
-    private static final QuickSort<Integer> randomPivotQuickSort = SortingAlgorithms::randomPivotQuickSort;
+    private static final QuickSort<String> highPivotQuickSort = SortingAlgorithms::highPivotQuickSort;
+    private static final QuickSort<String> lowPivotQuickSort = SortingAlgorithms::lowPivotQuickSort;
+    private static final QuickSort<String> randomPivotQuickSort = SortingAlgorithms::randomPivotQuickSort;
 
-    public static QuickSort<Integer> getHighPivotQuickSort() {
+    public static QuickSort<String> getHighPivotQuickSort() {
         return highPivotQuickSort;
     }
 
-    public static QuickSort<Integer> getLowPivotQuickSort() {
+    public static QuickSort<String> getLowPivotQuickSort() {
         return lowPivotQuickSort;
     }
 
-    public static QuickSort<Integer> getRandomPivotQuickSort() {
+    public static QuickSort<String> getRandomPivotQuickSort() {
         return randomPivotQuickSort;
     }
 
-    public static ArrayGenerator<Integer> getSortedArrayGenerator() {
+    public static ArrayGenerator<String> getSortedArrayGenerator() {
         return sortedArrayGenerator;
     }
 
-    public static ArrayGenerator<Integer> getInvertedArrayGenerator() {
+    public static ArrayGenerator<String> getInvertedArrayGenerator() {
         return invertedArrayGenerator;
     }
 
-    public static ArrayGenerator<Integer> getRandomArrayGenerator() {
+    public static ArrayGenerator<String> getRandomArrayGenerator() {
         return randomArrayGenerator;
     }
 
     public static void main(String[] args) {
-        final SortingTester<Integer> tester = new SortingTester<>();
+        final SortingTester<String> tester = new SortingTester<>();
 
         System.out.println("Ordenando un arreglo ordenado:");
         System.out.println("\tUtilizando el último elemento como pivote: ");
